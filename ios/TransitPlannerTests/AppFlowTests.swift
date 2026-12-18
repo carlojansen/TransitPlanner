@@ -1066,6 +1066,17 @@ import TransitCore
         #expect(f.customTime == first?.addingTimeInterval(1800))
     }
 
+    /// Aus einer Zeit in der Vergangenheit geht "spaeter" 30 Minuten weiter, nicht auf "jetzt + 30".
+    @Test func searchLaterFromPastTimeStepsFromThatTime() async {
+        let f = flow(planner: FakeRoutePlanner())
+        chooseDestination(f)
+        await f.waitForWork()
+        let past = f.now.addingTimeInterval(-3600)
+        f.customTime = past
+        f.searchLater()
+        #expect(f.customTime == past.addingTimeInterval(1800))
+    }
+
     @Test func locationFailureWhilePlanningShowsBanner() async {
         let planner = FakeRoutePlanner()
         let f = flow(planner: planner, location: FakeLocation(failure: .locationUnavailable))

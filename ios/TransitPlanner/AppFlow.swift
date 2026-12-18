@@ -1417,8 +1417,8 @@ final class AppFlow {
     }
 
     func searchLater() {
-        // Eine verstrichene Wunschzeit zaehlt nicht: "30 Minuten spaeter" meint spaeter als jetzt.
-        customTime = max(customTime ?? deps.now(), deps.now()).addingTimeInterval(30 * 60)
+        // Eine Wunschzeit in der erlaubten Vergangenheit zaehlt: "30 Minuten spaeter" meint spaeter als sie, nicht als jetzt.
+        customTime = (customTime ?? deps.now()).addingTimeInterval(30 * 60)
         send(.planTapped)
     }
 
