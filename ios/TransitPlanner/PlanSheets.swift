@@ -546,7 +546,7 @@ struct TimeOptions: View {
                 let now = flow.now
                 DatePicker(flow.isArrivalTime ? "Ankunft um" : "Abfahrt um",
                            selection: Binding { flow.customTime ?? now } set: { flow.customTime = $0 },
-                           in: now...now.addingTimeInterval(59 * 24 * 3600))
+                           in: now.addingTimeInterval(-AppFlow.pastWindow)...now.addingTimeInterval(59 * 24 * 3600))
                     .datePickerStyle(.compact)
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("timePicker")

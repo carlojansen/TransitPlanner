@@ -494,11 +494,23 @@ import TransitCore
         #expect(f.customTime == nil && f.timeChipText == "Jetzt")
     }
 
-    /// Eine im Start gesetzte, inzwischen verstrichene Zeit sucht nicht in der Vergangenheit, sondern ab jetzt.
+    /// Eine kurz zurueckliegende Zeit (verspaeteter Zug) bleibt und wird so gesucht.
+    @Test func recentPastTimeIsKept() async throws {
+        let planner = FakeRoutePlanner()
+        let f = flow(planner: planner)
+        let time = f.now.addingTimeInterval(-3600)
+        f.customTime = time
+        f.choose(Self.stopEndpoint)
+        await f.waitForWork()
+        #expect(f.customTime == time)
+        #expect(planner.recordedRequests.last?.targetTime == time)
+    }
+
+    /// Eine im Start gesetzte, laengst verstrichene Zeit sucht nicht in der Vergangenheit, sondern ab jetzt.
     @Test func expiredChipTimeIsDroppedBeforeSearching() async throws {
         let planner = FakeRoutePlanner()
         let f = flow(planner: planner)
-        f.customTime = f.now.addingTimeInterval(-60)
+        f.customTime = f.now.addingTimeInterval(-AppFlow.pastWindow - 60)
         f.isArrivalTime = true
         f.choose(Self.stopEndpoint)
         await f.waitForWork()

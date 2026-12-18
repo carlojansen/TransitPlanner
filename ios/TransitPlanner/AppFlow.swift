@@ -1404,11 +1404,14 @@ final class AppFlow {
     /// Aktuelle Zeit der App-Uhr (Tests setzen sie).
     var now: Date { deps.now() }
 
+    /// Wie weit die Wunschzeit in der Vergangenheit liegen darf (Datumsfeld und `dropExpiredTime`).
+    static let pastWindow: TimeInterval = 2 * 3600
+
     /// Die eine Stelle, die eine abgelaufene Wunschzeit verwirft (vor jeder Suche): sonst suchte ein im Start
     /// gesetzter Chip nach einer Weile in der Vergangenheit. Danach gilt "Jetzt".
     private func dropExpiredTime() {
-        // 60 s Toleranz: die Vorbelegung "jetzt" beim Wechsel auf Abfahrt/Ankunft liegt sonst schon in der Vergangenheit.
-        guard let time = customTime, time < deps.now().addingTimeInterval(-60) else { return }
+        // Bis `pastWindow` zurueck ist erlaubt (verspaetete Zuege); das Backend nimmt bis 6 h.
+        guard let time = customTime, time < deps.now().addingTimeInterval(-Self.pastWindow) else { return }
         customTime = nil
         isArrivalTime = false
     }
