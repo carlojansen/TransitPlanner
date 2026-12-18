@@ -1339,6 +1339,8 @@ struct HeroCard: View {
             let text = changed.plannedDeparturePlatform.map { String(localized: "Gleis \(platform) statt \($0)") }
                 ?? String(localized: "Gleis \(platform)")
             out.append(Hint(text: text, symbol: "exclamationmark.triangle.fill", tone: .warn))
+        } else if let platform = journey.legs.first(where: { !$0.isWalk })?.departurePlatform {
+            out.append(Hint(text: String(localized: "Gleis \(platform)"), symbol: "tram.fill", tone: .info))
         }
         if calibrated?.transfers.contains(where: { $0.status == .missed }) == true {
             out.append(Hint(text: String(localized: "Umstieg reicht nicht"), symbol: "figure.walk.motion", tone: .alert))
