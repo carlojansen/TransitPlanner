@@ -24,3 +24,25 @@ feedback/*
 
 # Private Ideen, nicht im Repo
 IDEEN.md
+
+# Secrets und macOS
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.tresorbackup
+.claude/settings.local.json
+
+# Apple (Swift, Xcode)
+*.xcuserstate
+
+# Web (Node, Next.js)
+.next/
+out/
+dist/
+.vercel/
+.wrangler/
+coverage/
+*.tsbuildinfo
+next-env.d.ts

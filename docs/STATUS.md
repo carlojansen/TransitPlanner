@@ -1,5 +1,12 @@
 # Status
 
+## Stand
+Meilensteine 1 bis 3 freigegeben, 4 weitgehend umgesetzt, 5 (Statistik) offen. Favoriten und Tickets fertig, Zeit und Verkehrsmittel am Start umgesetzt. Letzte Änderungen 18.12.: Zeitwahl bis 2 Stunden zurück, Gleis in der Hero-Karte.
+
+## Nächster Schritt
+Review und Gerätetest für "Zeit und Verkehrsmittel am Start", danach Freigabe durch Carlo.
+
+## Meilensteine
 | Meilenstein | Inhalt | Stand |
 |---|---|---|
 | 1 | Node.js-Backend (Express 5, MOTIS 2 / Transitous, /api/locations, /api/routes, /api/refresh) | fertig, auf dem Server live (24.10.), **von Carlo freigegeben (24.10.)**; Audit-Fixes (be2abc8) deployt und geprüft (25.10.) |
